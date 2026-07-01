@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day 9/100 - Todo List App</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      background: #0f172a;
+      color: white;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      padding: 30px;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    
+    .container {
+      width: 100%;
+      max-width: 500px;
+      background: #1e293b;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 30px rgba(34, 197, 94, 0.2);
+    }
+    
+    .tag { 
+      color: #22c55e; 
+      font-size: 14px; 
+      text-align: center; 
+      margin-bottom: 10px;
+    }
+    
+    h2 { 
+      text-align: center; 
+      color: #38bdf8; 
+      margin-bottom: 20px;
+    }
+    
+    .input-box {
+      display: flex;
+      margin: 20px 0;
+    }
+    
+    input {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      border-radius: 8px 0 0 8px;
+      font-size: 16px;
+      outline: none;
+      background: #334155;
+      color: white;
+    }
+    
+    input::placeholder {
+      color: #94a3b8;
+    }
+    
+    button {
+      background: #22c55e;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 0 8px 8px 0;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 16px;
+    }
+    
+    button:hover { 
+      background: #16a34a; 
+    }
+    
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    
+    li {
+      background: #334155;
+      padding: 12px 15px;
+      margin: 8px 0;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: 0.2s;
+    }
+    
+    li:hover {
+      background: #475569;
+    }
+    
+    li span:first-child {
+      cursor: pointer;
+      flex: 1;
+      word-break: break-word;
+    }
+    
+    .done {
+      text-decoration: line-through;
+      opacity: 0.5;
+    }
+    
+    .delete {
+      background: #ef4444;
+      padding: 6px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 12px;
+      margin-left: 10px;
+    }
+    
+    .delete:hover {
+      background: #dc2626;
+    }
+    
+    .empty {
+      text-align: center;
+      color: #64748b;
+      margin-top: 20px;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <p class="tag">Day 9/100 #100DaysOfCode</p>
+    <h2>Todo List App 📝</h2>
+
+    <div class="input-box">
+      <input type="text" id="taskInput" placeholder="Naya task likh...">
+      <button onclick="addTask()">Add</button>
+    </div>
+
+    <ul id="taskList"></ul>
+    <p class="empty" id="emptyMsg">Koi task nahi hai bhai 😭 Add kar pehle</p>
+  </div>
+
+  <script>
+    let tasks = [];
+
+    function addTask() {
+      const input = document.getElementById('taskInput');
